@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#09090B]">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRONHOUSE — Forge &amp; Iron</title>
+  <meta
+    name="description"
+    content="IRONHOUSE — Bold industrial strength and conditioning gym. Build your strongest self."
+  />
+
+  <!-- Google Fonts: Archivo Black (Display) + Inter (UI & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            surface: '#1C1C1F',
+            line: 'rgba(255, 255, 255, 0.10)',
+          },
+          fontFamily: {
+            display: ['"Archivo Black"', 'Impact', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #09090B;
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle industrial vignette matching bold dark studio photography */
+    .hero-scrim-left {
+      background: linear-gradient(
+        90deg,
+        #09090B 0%,
+        rgba(9, 9, 11, 0.90) 28%,
+        rgba(9, 9, 11, 0.38) 44%,
+        rgba(9, 9, 11, 0.04) 58%,
+        rgba(9, 9, 11, 0.10) 86%,
+        rgba(9, 9, 11, 0.72) 100%
+      );
+    }
+
+    .hero-scrim-vertical {
+      background: linear-gradient(
+        180deg,
+        rgba(9, 9, 11, 0.92) 0%,
+        rgba(9, 9, 11, 0.55) 10%,
+        rgba(9, 9, 11, 0.05) 28%,
+        rgba(9, 9, 11, 0.02) 78%,
+        #09090B 100%
+      );
+    }
+
+    @media (max-width: 767px) {
+      .hero-scrim-left {
+        background: linear-gradient(
+          90deg,
+          rgba(9, 9, 11, 0.90) 0%,
+          rgba(9, 9, 11, 0.62) 55%,
+          rgba(9, 9, 11, 0.45) 100%
+        );
+      }
+      .hero-scrim-vertical {
+        background: linear-gradient(
+          180deg,
+          rgba(9, 9, 11, 0.70) 0%,
+          rgba(9, 9, 11, 0.25) 35%,
+          rgba(9, 9, 11, 0.78) 72%,
+          #09090B 100%
+        );
+      }
+    }
+
+    /* Subtle hex wireframe SVG accent mask */
+    .hex-fade-top {
+      mask-image: radial-gradient(ellipse 38% 85% at 50% 0%, black 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 38% 85% at 50% 0%, black 0%, transparent 100%);
+    }
+
+    .hex-fade-bottom {
+      mask-image: radial-gradient(ellipse 40% 85% at 50% 100%, black 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 40% 85% at 50% 100%, black 0%, transparent 100%);
+    }
+
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-1 {
+      animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-hero-2 {
+      opacity: 0;
+      animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+    }
+
+    .animate-hero-3 {
+      opacity: 0;
+      animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.26s forwards;
+    }
+
+    /* Hide scrollbar for horizontal day tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes scheduleRowIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-row-in {
+      animation: scheduleRowIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white selection:bg-white selection:text-obsidian">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header
+    id="navbar"
+    class="sticky top-0 z-50 w-full bg-obsidian/90 backdrop-blur-md border-b border-white/[0.10] transition-colors duration-300"
+  >
+    <div class="mx-auto flex h-[76px] md:h-[84px] max-w-[1440px] items-center justify-between px-6 md:px-12 lg:px-16">
+      <!-- Brand Wordmark -->
+      <a
+        href="#"
+        class="font-sans text-[17px] md:text-[18px] font-black uppercase tracking-[0.04em] text-white hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-sm"
+        aria-label="IRONHOUSE Home"
+      >
+        IRONHOUSE
+      </a>
+
+      <!-- Primary Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 lg:gap-10">
+        <a
+          href="#classes"
+          class="text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.14em] text-zinc-400 hover:text-white transition-colors duration-200"
+        >
+          Classes
+        </a>
+        <a
+          href="#membership"
+          class="text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.14em] text-zinc-400 hover:text-white transition-colors duration-200"
+        >
+          Membership
+        </a>
+        <a
+          href="#coaches"
+          class="text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.14em] text-zinc-400 hover:text-white transition-colors duration-200"
+        >
+          Coaches
+        </a>
+        <a
+          href="#studio"
+          class="text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.14em] text-zinc-400 hover:text-white transition-colors duration-200"
+        >
+          Studio
+        </a>
+        <a
+          href="#contact"
+          class="text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.14em] text-zinc-400 hover:text-white transition-colors duration-200"
+        >
+          Contact
+        </a>
+      </nav>
+
+      <!-- Desktop Auth Action -->
+      <div class="hidden md:flex items-center">
+        <a
+          href="#login"
+          class="text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.14em] text-zinc-400 hover:text-white transition-colors duration-200"
+        >
+          Log In
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="inline-flex md:hidden items-center justify-center p-2 -mr-2 text-zinc-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-md"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden border-t border-white/[0.08] bg-obsidian/95 backdrop-blur-lg"
+    >
+      <nav aria-label="Mobile Navigation" class="flex flex-col px-6 py-6 space-y-5">
+        <a href="#classes" class="mobile-link text-[13px] font-medium uppercase tracking-[0.16em] text-zinc-300 hover:text-white transition-colors">
+          Classes
+        </a>
+        <a href="#membership" class="mobile-link text-[13px] font-medium uppercase tracking-[0.16em] text-zinc-300 hover:text-white transition-colors">
+          Membership
+        </a>
+        <a href="#coaches" class="mobile-link text-[13px] font-medium uppercase tracking-[0.16em] text-zinc-300 hover:text-white transition-colors">
+          Coaches
+        </a>
+        <a href="#studio" class="mobile-link text-[13px] font-medium uppercase tracking-[0.16em] text-zinc-300 hover:text-white transition-colors">
+          Studio
+        </a>
+        <a href="#contact" class="mobile-link text-[13px] font-medium uppercase tracking-[0.16em] text-zinc-300 hover:text-white transition-colors">
+          Contact
+        </a>
+        <div class="pt-4 border-t border-white/[0.08]">
+          <a href="#login" class="mobile-link inline-block text-[13px] font-semibold uppercase tracking-[0.16em] text-white hover:text-zinc-300 transition-colors">
+            Log In
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <main>
+    <section
+      id="hero"
+      aria-label="Hero"
+      class="relative min-h-[calc(100vh-76px)] md:min-h-[calc(100vh-84px)] w-full overflow-hidden bg-obsidian flex items-center"
+    >
+      <!-- Background Athlete Visual -->
+      <div class="absolute inset-0 z-0" aria-hidden="true">
+        <img
+          src="assets/hero-athlete.jpg"
+          alt="Strength athlete deadlifting a heavy barbell inside IRONHOUSE gym"
+          class="h-full w-full object-cover object-[72%_55%] sm:object-[68%_45%] lg:object-[center_45%] select-none pointer-events-none"
+        />
+      </div>
+
+      <!-- Layered Dark Mode Contrast Scrims -->
+      <div class="hero-scrim-left absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+      <div class="hero-scrim-vertical absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Subtle Industrial Hexagon Wireframe Accents (Top & Bottom Center) -->
+      <svg
+        aria-hidden="true"
+        class="hex-fade-top absolute top-0 left-0 right-0 z-[2] h-40 w-full opacity-[0.18] pointer-events-none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <pattern id="hex-pattern-top" width="56" height="96" patternUnits="userSpaceOnUse" patternTransform="scale(1.05)">
+            <path
+              d="M28 0L56 16V48L28 64L0 48V16Z M28 64L56 80V112L28 128L0 112V80Z M56 48L84 64V96L56 112L28 96V64Z M0 48L28 64V96L0 112L-28 96V64Z"
+              fill="none"
+              stroke="#71717A"
+              stroke-width="0.9"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hex-pattern-top)" />
+      </svg>
+
+      <svg
+        aria-hidden="true"
+        class="hex-fade-bottom absolute bottom-0 left-0 right-0 z-[2] h-44 w-full opacity-[0.22] pointer-events-none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <pattern id="hex-pattern-bottom" width="56" height="96" patternUnits="userSpaceOnUse" patternTransform="scale(1.05)">
+            <path
+              d="M28 0L56 16V48L28 64L0 48V16Z M28 64L56 80V112L28 128L0 112V80Z M56 48L84 64V96L56 112L28 96V64Z M0 48L28 64V96L0 112L-28 96V64Z"
+              fill="none"
+              stroke="#71717A"
+              stroke-width="0.9"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hex-pattern-bottom)" />
+      </svg>
+
+      <!-- Hero Foreground Content -->
+      <div class="relative z-10 mx-auto w-full max-w-[1440px] px-6 md:px-12 lg:px-16 py-20 md:py-24">
+        <div class="max-w-3xl">
+          <!-- Main Headline -->
+          <h1
+            class="animate-hero-1 font-display uppercase text-white tracking-[-0.025em] leading-[0.88] text-[2.75rem] min-[400px]:text-[3.4rem] sm:text-[4.8rem] md:text-[5.5rem] lg:text-[6.8rem] xl:text-[7.5rem]"
+          >
+            <span class="whitespace-nowrap">FORGE &amp;</span><br />
+            IRON
+          </h1>
+
+          <!-- Subheadline -->
+          <p
+            class="animate-hero-2 mt-6 md:mt-7 text-[12px] sm:text-[13px] md:text-[15px] font-medium uppercase tracking-[0.24em] text-zinc-400"
+          >
+            BUILD YOUR STRONGEST SELF
+          </p>
+
+          <!-- Primary CTA Pill Button -->
+          <div class="animate-hero-3 mt-8 md:mt-10">
+            <a
+              href="#membership"
+              class="inline-flex items-center justify-center rounded-full bg-[#1C1C1F]/95 px-9 py-4 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-white border border-white/[0.10] shadow-[0_12px_32px_rgba(0,0,0,0.55)] transition-all duration-300 hover:bg-white hover:text-obsidian hover:border-white hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+            >
+              JOIN THE CLUB
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== JADWAL KELAS SECTION ===================== -->
+    <section
+      id="classes"
+      aria-labelledby="classes-heading"
+      class="relative scroll-mt-[76px] md:scroll-mt-[84px] border-t border-white/[0.08] bg-obsidian py-24 md:py-32 overflow-hidden"
+    >
+      <!-- Subtle top ambient glow -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-32 left-1/2 h-64 w-[48rem] -translate-x-1/2 rounded-full bg-white/[0.03] blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+        <!-- Section Header -->
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.24em] text-zinc-400">
+              WEEKLY SCHEDULE
+            </p>
+            <h2
+              id="classes-heading"
+              class="mt-3 font-display uppercase text-white tracking-[-0.025em] leading-[0.95] text-[2.25rem] sm:text-[3rem] lg:text-[3.75rem]"
+            >
+              JADWAL KELAS
+            </h2>
+            <p class="mt-4 max-w-xl text-[14px] sm:text-[15px] leading-relaxed text-zinc-400">
+              Pilih hari latihan untuk melihat sesi kekuatan, HIIT, dan pemulihan bersama pelatih bersertifikat IRONHOUSE.
+            </p>
+          </div>
+
+          <!-- Active Day Meta Summary -->
+          <div class="flex items-center gap-3 text-[12px] uppercase tracking-[0.16em] text-zinc-400">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span id="schedule-summary">Menampilkan jadwal hari Senin</span>
+          </div>
+        </div>
+
+        <!-- Day Filter Tabs (Senin - Minggu) -->
+        <div class="mt-10 md:mt-12 border-b border-white/[0.08] pb-5">
+          <div
+            id="day-filter-bar"
+            role="tablist"
+            aria-label="Filter jadwal berdasarkan hari"
+            class="no-scrollbar flex items-center gap-2.5 overflow-x-auto pb-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              data-day="Senin"
+              aria-selected="true"
+              class="day-tab shrink-0 rounded-full px-5 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 bg-white text-obsidian border border-white"
+            >
+              Senin
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-day="Selasa"
+              aria-selected="false"
+              class="day-tab shrink-0 rounded-full px-5 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 bg-[#121216] text-zinc-400 border border-white/[0.08] hover:text-white hover:border-white/25"
+            >
+              Selasa
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-day="Rabu"
+              aria-selected="false"
+              class="day-tab shrink-0 rounded-full px-5 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 bg-[#121216] text-zinc-400 border border-white/[0.08] hover:text-white hover:border-white/25"
+            >
+              Rabu
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-day="Kamis"
+              aria-selected="false"
+              class="day-tab shrink-0 rounded-full px-5 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 bg-[#121216] text-zinc-400 border border-white/[0.08] hover:text-white hover:border-white/25"
+            >
+              Kamis
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-day="Jumat"
+              aria-selected="false"
+              class="day-tab shrink-0 rounded-full px-5 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 bg-[#121216] text-zinc-400 border border-white/[0.08] hover:text-white hover:border-white/25"
+            >
+              Jumat
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-day="Sabtu"
+              aria-selected="false"
+              class="day-tab shrink-0 rounded-full px-5 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 bg-[#121216] text-zinc-400 border border-white/[0.08] hover:text-white hover:border-white/25"
+            >
+              Sabtu
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-day="Minggu"
+              aria-selected="false"
+              class="day-tab shrink-0 rounded-full px-5 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 bg-[#121216] text-zinc-400 border border-white/[0.08] hover:text-white hover:border-white/25"
+            >
+              Minggu
+            </button>
+          </div>
+        </div>
+
+        <!-- Schedule Column Legend (Desktop) -->
+        <div
+          aria-hidden="true"
+          class="hidden md:grid md:grid-cols-12 gap-4 px-6 pt-6 pb-3 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500"
+        >
+          <div class="col-span-2">Waktu</div>
+          <div class="col-span-4">Kelas &amp; Kategori</div>
+          <div class="col-span-2">Coach</div>
+          <div class="col-span-2">Area / Slot</div>
+          <div class="col-span-2 text-right">Aksi</div>
+        </div>
+
+        <!-- Dynamic Class Schedule List -->
+        <div
+          id="schedule-list"
+          role="tabpanel"
+          aria-live="polite"
+          class="mt-4 md:mt-0 space-y-3"
+        ></div>
+      </div>
+    </section>
+
+    <!-- ===================== KATALOG MEMBERSHIP SECTION ===================== -->
+    <section
+      id="membership"
+      aria-labelledby="membership-heading"
+      class="relative scroll-mt-[76px] md:scroll-mt-[84px] border-t border-white/[0.08] bg-obsidian py-24 md:py-32 overflow-hidden"
+    >
+      <!-- Subtle Industrial Hexagon Wireframe Accent -->
+      <svg
+        aria-hidden="true"
+        class="hex-fade-bottom absolute bottom-0 left-0 right-0 z-0 h-56 w-full opacity-[0.14] pointer-events-none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <pattern id="hex-pattern-membership" width="56" height="96" patternUnits="userSpaceOnUse" patternTransform="scale(1.05)">
+            <path
+              d="M28 0L56 16V48L28 64L0 48V16Z M28 64L56 80V112L28 128L0 112V80Z M56 48L84 64V96L56 112L28 96V64Z M0 48L28 64V96L0 112L-28 96V64Z"
+              fill="none"
+              stroke="#71717A"
+              stroke-width="0.9"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hex-pattern-membership)" />
+      </svg>
+
+      <div class="relative z-10 mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+        <!-- Section Header -->
+        <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <p class="text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.24em] text-zinc-400">
+              MEMBERSHIP PLANS
+            </p>
+            <h2
+              id="membership-heading"
+              class="mt-3 font-display uppercase text-white tracking-[-0.025em] leading-[0.95] text-[2.25rem] sm:text-[3rem] lg:text-[3.75rem]"
+            >
+              KATALOG<br class="hidden sm:block" /> MEMBERSHIP
+            </h2>
+            <p class="mt-4 max-w-xl text-[14px] sm:text-[15px] leading-relaxed text-zinc-400">
+              Tiga tingkatan akses dirancang untuk mendukung disiplin latihan Anda — mulai dari sesi mandiri hingga pendampingan privat penuh.
+            </p>
+          </div>
+
+          <!-- Billing Cycle Toggle -->
+          <div
+            role="group"
+            aria-label="Pilih periode pembayaran"
+            class="inline-flex items-center rounded-full border border-white/[0.10] bg-[#121216] p-1"
+          >
+            <button
+              type="button"
+              id="bill-monthly"
+              aria-pressed="true"
+              class="billing-btn rounded-full px-5 py-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 bg-white text-obsidian"
+            >
+              Bulanan
+            </button>
+            <button
+              type="button"
+              id="bill-yearly"
+              aria-pressed="false"
+              class="billing-btn inline-flex items-center gap-2 rounded-full px-5 py-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 text-zinc-400 hover:text-white"
+            >
+              <span>Tahunan</span>
+              <span class="rounded-full bg-white/[0.10] px-2 py-0.5 text-[10px] font-bold tracking-[0.06em] text-zinc-200">
+                -20%
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Membership Cards Grid -->
+        <div class="mt-12 md:mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-7 items-stretch">
+
+          <!-- BASIC CARD -->
+          <article
+            class="group flex flex-col rounded-2xl border border-white/[0.10] bg-[#0E0E12] p-8 md:p-9 transition-all duration-300 hover:border-white/25 hover:bg-[#121216]"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                TIER 01
+              </span>
+              <span class="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+                Akses Gym
+              </span>
+            </div>
+
+            <h3 class="mt-5 font-display text-[2rem] uppercase tracking-[-0.015em] text-white">
+              BASIC
+            </h3>
+            <p class="mt-2 text-[14px] leading-relaxed text-zinc-400">
+              Fondasi kuat untuk Anda yang fokus pada latihan beban dan kardio secara mandiri.
+            </p>
+
+            <div class="mt-8 border-y border-white/[0.08] py-6">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[14px] font-medium text-zinc-400">Rp</span>
+                <span
+                  class="price-value font-display text-[2.25rem] sm:text-[2.5rem] leading-none tracking-[-0.02em] text-white tabular-nums"
+                  data-monthly="349.000"
+                  data-yearly="279.000"
+                >349.000</span>
+                <span class="text-[13px] text-zinc-500">/ bulan</span>
+              </div>
+              <p class="billing-note mt-2 text-[12px] text-zinc-500">
+                Ditagih bulanan · Fleksibel berhenti kapan saja
+              </p>
+            </div>
+
+            <ul class="mt-7 space-y-3.5 text-[14px] text-zinc-300 flex-1">
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Akses gym floor penuh setiap hari (05:00–23:00)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Peralatan kekuatan &amp; free weights lengkap</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Fasilitas loker harian &amp; kamar mandi</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>1x sesi orientasi &amp; pengenalan alat</span>
+              </li>
+              <li class="flex items-start gap-3 text-zinc-600">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="square" d="M6 12h12" />
+                </svg>
+                <span>Akses kelas grup mingguan tidak termasuk</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              data-plan="BASIC"
+              class="plan-btn mt-9 inline-flex w-full items-center justify-center rounded-full border border-white/[0.14] bg-[#1A1A1E] px-6 py-4 text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:bg-white hover:text-obsidian hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            >
+              PILIH BASIC
+            </button>
+          </article>
+
+          <!-- PRO CARD (HIGHLIGHTED) -->
+          <article
+            class="relative flex flex-col rounded-2xl border border-white/35 bg-[#131317] p-8 md:p-9 shadow-[0_24px_70px_rgba(0,0,0,0.65)] transition-all duration-300 hover:border-white/55 lg:-translate-y-2"
+          >
+            <!-- Subtle top hairline sheen -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
+            ></div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-300">
+                TIER 02
+              </span>
+              <span class="rounded-full bg-white px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-obsidian">
+                Paling Populer
+              </span>
+            </div>
+
+            <h3 class="mt-5 font-display text-[2rem] uppercase tracking-[-0.015em] text-white">
+              PRO
+            </h3>
+            <p class="mt-2 text-[14px] leading-relaxed text-zinc-300">
+              Pilihan terbaik untuk progres konsisten dengan akses penuh ke seluruh kelas grup dan tracking.
+            </p>
+
+            <div class="mt-8 border-y border-white/[0.12] py-6">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[14px] font-medium text-zinc-300">Rp</span>
+                <span
+                  class="price-value font-display text-[2.25rem] sm:text-[2.5rem] leading-none tracking-[-0.02em] text-white tabular-nums"
+                  data-monthly="599.000"
+                  data-yearly="479.000"
+                >599.000</span>
+                <span class="text-[13px] text-zinc-400">/ bulan</span>
+              </div>
+              <p class="billing-note mt-2 text-[12px] text-zinc-400">
+                Ditagih bulanan · Fleksibel berhenti kapan saja
+              </p>
+            </div>
+
+            <ul class="mt-7 space-y-3.5 text-[14px] text-zinc-200 flex-1">
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Semua fasilitas yang ada di paket Basic</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Akses tanpa batas ke seluruh kelas Senin–Minggu</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>2x sesi Personal Training setiap bulan</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Analisis komposisi tubuh (InBody) bulanan</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Akses area Recovery &amp; prioritas booking H-7</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              data-plan="PRO"
+              class="plan-btn mt-9 inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-4 text-[12px] font-bold uppercase tracking-[0.14em] text-obsidian shadow-[0_12px_28px_rgba(255,255,255,0.12)] transition-all duration-300 hover:bg-zinc-200 hover:scale-[1.01] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            >
+              PILIH PRO
+            </button>
+          </article>
+
+          <!-- VIP CARD -->
+          <article
+            class="group flex flex-col rounded-2xl border border-white/[0.10] bg-[#0E0E12] p-8 md:p-9 transition-all duration-300 hover:border-white/25 hover:bg-[#121216]"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                TIER 03
+              </span>
+              <span class="rounded-full border border-white/[0.12] bg-white/[0.04] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-300">
+                All-Access
+              </span>
+            </div>
+
+            <h3 class="mt-5 font-display text-[2rem] uppercase tracking-[-0.015em] text-white">
+              VIP
+            </h3>
+            <p class="mt-2 text-[14px] leading-relaxed text-zinc-400">
+              Pendampingan privat intensif dengan program nutrisi khusus dan kenyamanan eksklusif.
+            </p>
+
+            <div class="mt-8 border-y border-white/[0.08] py-6">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[14px] font-medium text-zinc-400">Rp</span>
+                <span
+                  class="price-value font-display text-[2.25rem] sm:text-[2.5rem] leading-none tracking-[-0.02em] text-white tabular-nums"
+                  data-monthly="1.199.000"
+                  data-yearly="959.000"
+                >1.199.000</span>
+                <span class="text-[13px] text-zinc-500">/ bulan</span>
+              </div>
+              <p class="billing-note mt-2 text-[12px] text-zinc-500">
+                Ditagih bulanan · Fleksibel berhenti kapan saja
+              </p>
+            </div>
+
+            <ul class="mt-7 space-y-3.5 text-[14px] text-zinc-300 flex-1">
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Semua fasilitas yang ada di paket Pro</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>8x sesi Personal Training privat setiap bulan</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Program latihan &amp; panduan nutrisi personal</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Loker permanen pribadi &amp; layanan handuk</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="square" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>4x guest pass / bulan &amp; sesi fisioterapi bulanan</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              data-plan="VIP"
+              class="plan-btn mt-9 inline-flex w-full items-center justify-center rounded-full border border-white/[0.14] bg-[#1A1A1E] px-6 py-4 text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:bg-white hover:text-obsidian hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            >
+              PILIH VIP
+            </button>
+          </article>
+        </div>
+
+        <!-- Subtle Footnote -->
+        <p class="mt-10 text-center text-[12px] text-zinc-500">
+          Seluruh paket belum termasuk biaya registrasi satu kali. Anda dapat upgrade atau menyesuaikan paket kapan saja di meja resepsionis atau portal member.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Toast Feedback -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 flex max-w-sm items-center gap-3 rounded-xl border border-white/[0.16] bg-[#141418]/95 px-5 py-3.5 text-[13px] text-white shadow-[0_16px_40px_rgba(0,0,0,0.65)] backdrop-blur-md opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function setMenuOpen(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!isOpen);
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    // ===================== TOAST NOTIFICATION =====================
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 3200);
+    }
+
+    // ===================== JADWAL KELAS (SENIN - MINGGU) =====================
+    const classSchedule = {
+      Senin: [
+        { id: 'mon-1', time: '06:30', duration: '60 MIN', name: 'IRON BARBELL', category: 'STRENGTH', coach: 'Coach Arman', room: 'Main Floor', slots: 6 },
+        { id: 'mon-2', time: '09:00', duration: '45 MIN', name: 'METCON GRIND', category: 'HIIT', coach: 'Coach Dita', room: 'Turf Arena', slots: 3 },
+        { id: 'mon-3', time: '17:30', duration: '60 MIN', name: 'POWERLIFTING LAB', category: 'STRENGTH', coach: 'Coach Reza', room: 'Rig Zone', slots: 2 },
+        { id: 'mon-4', time: '19:00', duration: '50 MIN', name: 'CORE & MOBILITY', category: 'MOBILITY', coach: 'Coach Nadia', room: 'Recovery Lab', slots: 8 },
+      ],
+      Selasa: [
+        { id: 'tue-1', time: '06:30', duration: '50 MIN', name: 'HYPERTROPHY UPPER', category: 'STRENGTH', coach: 'Coach Reza', room: 'Main Floor', slots: 5 },
+        { id: 'tue-2', time: '12:00', duration: '45 MIN', name: 'EXPRESS BURN', category: 'HIIT', coach: 'Coach Dita', room: 'Turf Arena', slots: 0 },
+        { id: 'tue-3', time: '18:00', duration: '60 MIN', name: 'BOXING CONDITIONING', category: 'CONDITIONING', coach: 'Coach Bagas', room: 'Combat Zone', slots: 4 },
+        { id: 'tue-4', time: '19:30', duration: '60 MIN', name: 'OLYMPIC LIFTING', category: 'STRENGTH', coach: 'Coach Arman', room: 'Rig Zone', slots: 3 },
+      ],
+      Rabu: [
+        { id: 'wed-1', time: '07:00', duration: '60 MIN', name: 'LOWER BODY FORGE', category: 'STRENGTH', coach: 'Coach Arman', room: 'Main Floor', slots: 7 },
+        { id: 'wed-2', time: '17:00', duration: '45 MIN', name: 'SLED & KETTLEBELL', category: 'CONDITIONING', coach: 'Coach Dita', room: 'Turf Arena', slots: 4 },
+        { id: 'wed-3', time: '18:30', duration: '60 MIN', name: 'ATHLETIC ENGINE', category: 'HIIT', coach: 'Coach Bagas', room: 'Turf Arena', slots: 2 },
+        { id: 'wed-4', time: '20:00', duration: '45 MIN', name: 'SPINE & HIP RESET', category: 'MOBILITY', coach: 'Coach Nadia', room: 'Recovery Lab', slots: 10 },
+      ],
+      Kamis: [
+        { id: 'thu-1', time: '06:30', duration: '60 MIN', name: 'PUSH & PULL POWER', category: 'STRENGTH', coach: 'Coach Reza', room: 'Main Floor', slots: 6 },
+        { id: 'thu-2', time: '12:15', duration: '45 MIN', name: 'LUNCHTIME METCON', category: 'HIIT', coach: 'Coach Bagas', room: 'Turf Arena', slots: 5 },
+        { id: 'thu-3', time: '17:30', duration: '60 MIN', name: 'DEADLIFT CLINIC', category: 'STRENGTH', coach: 'Coach Arman', room: 'Rig Zone', slots: 0 },
+        { id: 'thu-4', time: '19:00', duration: '50 MIN', name: 'CORE STABILITY', category: 'MOBILITY', coach: 'Coach Nadia', room: 'Recovery Lab', slots: 9 },
+      ],
+      Jumat: [
+        { id: 'fri-1', time: '06:30', duration: '60 MIN', name: 'FULL BODY BARBELL', category: 'STRENGTH', coach: 'Coach Arman', room: 'Main Floor', slots: 4 },
+        { id: 'fri-2', time: '17:00', duration: '50 MIN', name: 'FRIDAY NIGHT SWEAT', category: 'HIIT', coach: 'Coach Dita', room: 'Turf Arena', slots: 1 },
+        { id: 'fri-3', time: '18:30', duration: '60 MIN', name: 'HEAVY CONDITIONING', category: 'CONDITIONING', coach: 'Coach Bagas', room: 'Combat Zone', slots: 6 },
+        { id: 'fri-4', time: '20:00', duration: '45 MIN', name: 'ACTIVE DECOMPRESS', category: 'MOBILITY', coach: 'Coach Nadia', room: 'Recovery Lab', slots: 11 },
+      ],
+      Sabtu: [
+        { id: 'sat-1', time: '08:00', duration: '75 MIN', name: 'SQUAD WOD CHALLENGE', category: 'CONDITIONING', coach: 'Coach Dita', room: 'Turf Arena', slots: 3 },
+        { id: 'sat-2', time: '10:00', duration: '60 MIN', name: 'IRON FOUNDATIONS', category: 'STRENGTH', coach: 'Coach Reza', room: 'Main Floor', slots: 8 },
+        { id: 'sat-3', time: '13:30', duration: '60 MIN', name: 'STRIKING & CORE', category: 'HIIT', coach: 'Coach Bagas', room: 'Combat Zone', slots: 5 },
+      ],
+      Minggu: [
+        { id: 'sun-1', time: '08:30', duration: '60 MIN', name: 'SUNDAY OPEN LIFT', category: 'STRENGTH', coach: 'Coach Arman', room: 'Main Floor', slots: 9 },
+        { id: 'sun-2', time: '10:30', duration: '60 MIN', name: 'DEEP MOBILITY FLOW', category: 'MOBILITY', coach: 'Coach Nadia', room: 'Recovery Lab', slots: 4 },
+        { id: 'sun-3', time: '16:00', duration: '45 MIN', name: 'LOW-IMPACT ENGINE', category: 'CONDITIONING', coach: 'Coach Dita', room: 'Turf Arena', slots: 7 },
+      ],
+    };
+
+    const reservedIds = new Set();
+    let activeDay = 'Senin';
+
+    const scheduleList = document.getElementById('schedule-list');
+    const scheduleSummary = document.getElementById('schedule-summary');
+    const dayTabs = document.querySelectorAll('.day-tab');
+
+    function getSlotBadge(slots, isBooked) {
+      if (isBooked) {
+        return { dot: 'bg-white', text: 'Terdaftar di sesi', color: 'text-white' };
+      }
+      if (slots === 0) {
+        return { dot: 'bg-zinc-600', text: 'Kelas penuh', color: 'text-zinc-500' };
+      }
+      if (slots <= 3) {
+        return { dot: 'bg-amber-400', text: `${slots} slot tersisa`, color: 'text-amber-300' };
+      }
+      return { dot: 'bg-emerald-400', text: `${slots} slot tersedia`, color: 'text-zinc-400' };
+    }
+
+    function renderSchedule(day) {
+      const classes = classSchedule[day] || [];
+      scheduleSummary.textContent = `Menampilkan ${classes.length} kelas · ${day}`;
+
+      scheduleList.innerHTML = classes
+        .map((cls, index) => {
+          const isBooked = reservedIds.has(cls.id);
+          const effectiveSlots = isBooked ? Math.max(0, cls.slots - 1) : cls.slots;
+          const isFull = cls.slots === 0 && !isBooked;
+          const slotInfo = getSlotBadge(effectiveSlots, isBooked);
+
+          const btnClasses = isBooked
+            ? 'bg-white text-obsidian border-white hover:bg-zinc-200'
+            : isFull
+            ? 'bg-transparent text-zinc-400 border-white/[0.12] hover:border-white/30 hover:text-white'
+            : 'bg-[#1A1A1E] text-white border-white/[0.12] hover:bg-white hover:text-obsidian hover:border-white';
+
+          const btnLabel = isBooked ? 'TERDAFTAR' : isFull ? 'WAITLIST' : 'RESERVASI';
+
+          return `
+            <article
+              style="animation-delay: ${index * 45}ms"
+              class="animate-row-in opacity-0 grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-4 md:gap-4 rounded-xl border border-white/[0.08] bg-[#0E0E12] px-5 py-5 md:px-6 md:py-5 transition-colors duration-200 hover:border-white/20 hover:bg-[#121216]"
+            >
+              <!-- Time -->
+              <div class="md:col-span-2 flex md:flex-col items-baseline md:items-start gap-2.5 md:gap-1">
+                <span class="font-display text-[1.35rem] leading-none tracking-[-0.01em] text-white tabular-nums">${cls.time}</span>
+                <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">${cls.duration}</span>
+              </div>
+
+              <!-- Class Name & Category -->
+              <div class="md:col-span-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h3 class="text-[15px] md:text-[16px] font-bold uppercase tracking-[0.04em] text-white">${cls.name}</h3>
+                  <span class="rounded-full border border-white/[0.10] bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-300">
+                    ${cls.category}
+                  </span>
+                </div>
+                <p class="mt-1.5 text-[12px] text-zinc-500 md:hidden">${cls.coach} · ${cls.room}</p>
+              </div>
+
+              <!-- Coach (Desktop) -->
+              <div class="hidden md:block md:col-span-2 text-[14px] text-zinc-300">
+                ${cls.coach}
+              </div>
+
+              <!-- Room & Slot -->
+              <div class="md:col-span-2 flex flex-col gap-1">
+                <span class="hidden md:inline text-[13px] text-zinc-400">${cls.room}</span>
+                <span class="inline-flex items-center gap-2 text-[12px] ${slotInfo.color}">
+                  <span class="h-1.5 w-1.5 rounded-full ${slotInfo.dot}"></span>
+                  ${slotInfo.text}
+                </span>
+              </div>
+
+              <!-- Action Button -->
+              <div class="md:col-span-2 w-full md:w-auto flex md:justify-end">
+                <button
+                  type="button"
+                  data-class-id="${cls.id}"
+                  data-class-name="${cls.name}"
+                  data-class-time="${cls.time}"
+                  data-is-full="${isFull}"
+                  class="reserve-btn w-full md:w-auto rounded-full border px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${btnClasses}"
+                >
+                  ${btnLabel}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.reserve-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.classId;
+          const name = btn.dataset.className;
+          const time = btn.dataset.classTime;
+          const isFull = btn.dataset.isFull === 'true';
+
+          if (reservedIds.has(id)) {
+            reservedIds.delete(id);
+            showToast(`Reservasi ${name} (${activeDay}, ${time}) dibatalkan.`);
+          } else if (isFull) {
+            showToast(`Anda masuk daftar tunggu untuk ${name} (${activeDay}, ${time}).`);
+            return;
+          } else {
+            reservedIds.add(id);
+            showToast(`Berhasil reservasi ${name} (${activeDay}, ${time}).`);
+          }
+          renderSchedule(activeDay);
+        });
+      });
+    }
+
+    dayTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeDay = tab.dataset.day;
+        dayTabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.className = active
+            ? 'day-tab shrink-0 rounded-full px-5 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 bg-white text-obsidian border border-white'
+            : 'day-tab shrink-0 rounded-full px-5 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 bg-[#121216] text-zinc-400 border border-white/[0.08] hover:text-white hover:border-white/25';
+        });
+        renderSchedule(activeDay);
+      });
+    });
+
+    renderSchedule(activeDay);
+
+    // ===================== MEMBERSHIP BILLING TOGGLE =====================
+    const billMonthly = document.getElementById('bill-monthly');
+    const billYearly = document.getElementById('bill-yearly');
+    const priceValues = document.querySelectorAll('.price-value');
+    const billingNotes = document.querySelectorAll('.billing-note');
+    let billingCycle = 'monthly';
+
+    function setBillingCycle(cycle) {
+      billingCycle = cycle;
+      const isYearly = cycle === 'yearly';
+
+      billMonthly.setAttribute('aria-pressed', String(!isYearly));
+      billYearly.setAttribute('aria-pressed', String(isYearly));
+
+      billMonthly.className = !isYearly
+        ? 'billing-btn rounded-full px-5 py-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 bg-white text-obsidian'
+        : 'billing-btn rounded-full px-5 py-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 text-zinc-400 hover:text-white';
+
+      billYearly.className = isYearly
+        ? 'billing-btn inline-flex items-center gap-2 rounded-full px-5 py-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 bg-white text-obsidian'
+        : 'billing-btn inline-flex items-center gap-2 rounded-full px-5 py-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 text-zinc-400 hover:text-white';
+
+      const discountBadge = billYearly.querySelector('span:last-child');
+      discountBadge.className = isYearly
+        ? 'rounded-full bg-obsidian/15 px-2 py-0.5 text-[10px] font-bold tracking-[0.06em] text-obsidian'
+        : 'rounded-full bg-white/[0.10] px-2 py-0.5 text-[10px] font-bold tracking-[0.06em] text-zinc-200';
+
+      priceValues.forEach((el) => {
+        el.textContent = isYearly ? el.dataset.yearly : el.dataset.monthly;
+      });
+
+      billingNotes.forEach((el) => {
+        el.textContent = isYearly
+          ? 'Ditagih tahunan · Hemat 20% dibanding bulanan'
+          : 'Ditagih bulanan · Fleksibel berhenti kapan saja';
+      });
+    }
+
+    billMonthly.addEventListener('click', () => setBillingCycle('monthly'));
+    billYearly.addEventListener('click', () => setBillingCycle('yearly'));
+
+    document.querySelectorAll('.plan-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const plan = btn.dataset.plan;
+        const cycleLabel = billingCycle === 'yearly' ? 'Tahunan (-20%)' : 'Bulanan';
+        showToast(`Paket ${plan} (${cycleLabel}) dipilih. Lanjutkan registrasi.`);
+      });
+    });
+  </script>
+</body>
+</html>
